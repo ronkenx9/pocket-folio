@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="An ivory lighthouse on terraced rocks above a turquoise sea">
+  <defs>
+    <pattern id="ink" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#17494e" opacity=".38"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6l6-6" stroke="#356266" stroke-width="1.7"/></pattern>
+    <g id="bird" fill="none" stroke="#325258" stroke-width="2"><path d="M0 0q8-2 12 5 6-7 14-7"/></g>
+  </defs>
+  <rect width="640" height="260" fill="#8dc5bd"/><circle cx="160" cy="79" r="53" fill="#efd7a1"/>
+  <g fill="#c0d8bc"><path d="M0 76h128l-15-4-33-1-12-4H34l-11 5H0zm184 15h121l-24-5h-46l-14-6-18 7zM387 51h169l-29-4h-23l-14-5h-39l-16 5z"/></g>
+  <path d="M0 149l52-6 47 3 21-13 51 4 30-9 43 10 69-7 61 11 60-8 61 14 145-9v121H0z" fill="#448b8c"/>
+  <path d="M0 161h640v99H0z" fill="#65aaa3"/>
+  <g fill="none" stroke="#c4d9bb" stroke-width="2"><path d="M0 170q70-6 150 0t150 0m-304 12q53 5 99 0t141-1m-237 17q68-8 130 0t105-1m-244 18q46 6 88-1t120 2m-200 24q42-10 98-2m30-60h39m39 12h48"/></g>
+  <g><path d="M402 141l9-67h13l10 67z" fill="#f3dfad"/><path d="M408 95h19l2 15h-23z" fill="#b96d58"/><path d="M417 74h7l10 67h-11z" fill="#30545a" opacity=".22"/><path d="M407 75h21v-4h-21zm2-5h17V58h-17zm-3-13h23l-11-9z" fill="#244951"/><path d="M412 68v-8h4v8zm7 0v-8h4v8z" fill="#eed697"/><path d="M417 49v-5" stroke="#244951" stroke-width="2"/></g>
+  <path d="M640 107l-46 9-34 14-46-3-20 9-63-3-26 3-7 8-40 5-17 15-47 2-38 17-22 3 32 14 56-3 19-10 66 3 15-10 57 4 26-6 65 3 5 21 65 10z" fill="#31565a"/>
+  <path d="M640 114l-46 9-30 13-48-2-22 10-63-4-24 3-7 7-39 6-16 14-48 4-39 14 8 5 63-11 38-2 17-11 53 5 61-17 42 1 43-10 57-2z" fill="#668b7f"/>
+  <path d="M640 137l-68 16-22 14-34-3-21 9-54 4-38 10-24 14-62 5-35 10 33 6 47-8 22 6 68-5 47 4 48 17 93 5z" fill="#294d53"/>
+  <path d="M640 137l-68 16-22 14-34-3-21 9-54 4-38 10-24 14-62 5-35 10 33 6 47-8 22 6 68-5 47 4 48 17 93 5z" fill="url(#hatch)"/>
+  <path d="M640 188l-72-12-23 12-68 5-44 17-15 1-21 21-43 7-45 21h331z" fill="#21464c"/>
+  <use href="#bird" transform="translate(254 61) scale(.7)"/><use href="#bird" transform="translate(285 46) scale(.48)"/><use href="#bird" transform="translate(238 74) scale(.42)"/><rect width="640" height="260" fill="url(#ink)" opacity=".68"/>
+</svg>

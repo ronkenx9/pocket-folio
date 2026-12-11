@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.local/
+*.sqlite*
+dist/
+node_modules/

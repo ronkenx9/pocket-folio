@@ -1,0 +1,72 @@
+{
+  "network": "ckb_dev",
+  "loopback_only": true,
+  "versions": {
+    "buyer": {
+      "version": "0.11.0-rc1",
+      "commit_hash": "7a61b74 2026-11-28"
+    },
+    "seller": {
+      "version": "0.11.0-rc1",
+      "commit_hash": "7a61b74 2026-11-28"
+    },
+    "isolated": {
+      "version": "0.11.0-rc1",
+      "commit_hash": "7a61b74 2026-11-28"
+    }
+  },
+  "ckb_version_source": "ckb v0.202.0 portable release, chain name ckb_dev",
+  "ports": {
+    "ckb_rpc": 8114,
+    "buyer_rpc": 21714,
+    "seller_rpc": 21715,
+    "isolated_payer_rpc": 21716,
+    "buyer_p2p": 8344,
+    "seller_p2p": 8345,
+    "isolated_p2p": 8346
+  },
+  "channel_id": "0x383c53aae8a39f2c43ec339fbabaaca7dee92ecbf752e5b0a9012f2e6cd73d9c",
+  "successes": [
+    {
+      "description": "one-test-ckb",
+      "amount_shannons": 100000000,
+      "payment_hash": "0x7d52f14f1c5d06b23cdd6adf790214e0c71a6cb4a9b229dc6a30700c14ac3ffd",
+      "channel_id": "0x383c53aae8a39f2c43ec339fbabaaca7dee92ecbf752e5b0a9012f2e6cd73d9c",
+      "payer_status": "Success",
+      "recipient_status": "Paid",
+      "fee_shannons": 0,
+      "buyer_local_delta_shannons": -100000000,
+      "seller_local_delta_shannons": 100000000,
+      "preimage_present": true,
+      "buyer_local_after": 38600000000,
+      "seller_local_after": 1400000000
+    },
+    {
+      "description": "two-test-ckb",
+      "amount_shannons": 200000000,
+      "payment_hash": "0xe31cd6e3e86ee271ea2b66d142cd48349b10f43fd4fd444713552b2d80c160b3",
+      "channel_id": "0x383c53aae8a39f2c43ec339fbabaaca7dee92ecbf752e5b0a9012f2e6cd73d9c",
+      "payer_status": "Success",
+      "recipient_status": "Paid",
+      "fee_shannons": 0,
+      "buyer_local_delta_shannons": -200000000,
+      "seller_local_delta_shannons": 200000000,
+      "preimage_present": true,
+      "buyer_local_after": 38400000000,
+      "seller_local_after": 1600000000
+    }
+  ],
+  "failure": {
+    "description": "isolated funded payer has no peer and no channel",
+    "amount_shannons": 100000000,
+    "payment_hash": "0xd40c37c2ce134f661f1d14e487fa8ea3d37e8596203fd127d8d340a356cf2d41",
+    "on_chain_capacity_shannons": 1000000000000,
+    "peer_count": 0,
+    "channel_count": 0,
+    "payer_status": "Failed",
+    "payer_error": "send_payment {'code': -32000, 'message': 'Build payment route error: Failed to build route, Insufficient balance: max outbound liquidity 0 is insufficient, required amount: 100000000'}",
+    "recipient_status": "Open",
+    "balances_unchanged": true,
+    "buyer_seller_channel_id": "0x383c53aae8a39f2c43ec339fbabaaca7dee92ecbf752e5b0a9012f2e6cd73d9c"
+  }
+}

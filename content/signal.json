@@ -1,0 +1,11 @@
+{
+  "title": "The Last Relay",
+  "start": "listen",
+  "nodes": {
+    "listen": {"text": "On your last shift the mountain radio asks for a weather report from tomorrow. The caller gives your mother's call sign. Nobody has used it in sixteen years. Outside, meltwater drums on the roof. You have enough battery for two transmissions.", "choices": [{"label":"Ask what she can see","to":"window"},{"label":"Ask who else is listening","to":"others"}]},
+    "window": {"text": "“A kitchen,” says the voice. “Yellow bowls. There ought to be three.” Your mother never owned yellow bowls. Last summer the valley school bought sixty, the color of a bus. You turn the dial until the signal clears. A child is describing the shelter.", "choices": [{"label":"Send the shelter coordinates downhill","to":"road"},{"label":"Give the child your own call sign","to":"name"}]},
+    "others": {"text": "Sixty spoons tap sixty bowls. Someone has taught the children to transmit together: a carrier made of cutlery. Your mother's old emergency handbook is open beside the set. In the margin, in pencil: When they cannot reach you, listen lower.", "choices": [{"label":"Listen on the old road frequency","to":"road"},{"label":"Teach them a new call sign","to":"name"}]},
+    "road": {"text": "A snowplow answers. Its driver can reach the school if someone holds the channel. You wedge the transmit switch under the handbook and walk into the rain to wave him through. By morning there are sixty clean bowls upside down on the sill. You take one home.", "choices":[]},
+    "name": {"text": "You spell out your call sign. Sixty voices spell it back, stretching the vowels until the mountain seems to answer itself. The battery dies on the last letter. Years later you hear that same long vowel in a crowded station. A grown woman lifts a yellow bowl in greeting.", "choices":[]}
+  }
+}

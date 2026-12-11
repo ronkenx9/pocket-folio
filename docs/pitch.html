@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Folio pitch</title>
+  <style>
+    /* capy:deck:start */
+/* Capy artifact base. Lift this whole block into the file's one <style> (scripts/inline.mjs does it), then the skill's own stylesheet under it.
+   Colors resolve in this order: the viewer's Capy theme (the app injects --capy-* on :root and stamps data-theme), then Capy's default palette through light-dark().
+   Values follow packages/web/src/styles/design-tokens.css; the CSS there wins on any drift. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: var(--capy-bg, light-dark(#f2f2f4, #09090a));
+  --panel: var(--capy-panel, light-dark(#fafafb, #121213));
+  --card: var(--capy-card, light-dark(#ffffff, #1a1a1b));
+  --card-hover: var(--capy-card-hover, light-dark(#f7f7f8, #1f1f20));
+  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
+  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.035)));
+  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  --input: var(--capy-input, var(--card));
+  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
+  --button-hover: var(--capy-button-hover, light-dark(#f7f7f8, rgba(255, 255, 255, 0.1)));
+  --fill-strong: light-dark(#e1e1e3, #353537);
+  --overlay: light-dark(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55));
+
+  --text: var(--capy-text, light-dark(#1e1e20, #ebebec));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#6a6a6f, #a3a3a6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#8a8a8e, #7f7f82));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#a9a9ad, #5d5d60));
+  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+
+  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)));
+  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.12)));
+  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.16)));
+
+  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
+  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary-text: var(--capy-primary-text, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ring: var(--primary);
+  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
+  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
+  --warning: var(--capy-warning-fg, light-dark(#a87f09, #e8c547));
+  --warning-fg: var(--warning);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
+  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+
+  --chart-1: var(--capy-chart-1, var(--primary));
+  --chart-2: var(--capy-chart-2, light-dark(#d2d2d6, #3c3c40));
+  --chart-grid: var(--border-1);
+
+  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-card:
+    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+  --sh-overlay:
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-card: 12px;
+  --radius-panel: 12px;
+
+  --font-sans:
+    Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 450;
+  font-feature-settings: "cv01", "cv05", "cv08", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 560;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+strong,
+b {
+  font-weight: 560;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted-1);
+}
+
+/* Charts drawn by chart.js; shared by pages and decks. */
+.chart {
+  padding: 24px 24px 20px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--sh-card);
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.chart-head p {
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+.chart .plot {
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .axis {
+  fill: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.chart .bar {
+  fill: var(--chart-2);
+}
+.chart .bar.hot {
+  fill: var(--chart-1);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line.muted {
+  stroke: var(--chart-2);
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--chart-1) 10%, transparent);
+}
+.chart .dot {
+  fill: var(--chart-1);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.chart .label {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chart .label.muted {
+  fill: var(--muted-1);
+  font-weight: 450;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  transform-origin: top left;
+  background: var(--panel);
+  border: 0.5px solid var(--border-1);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+  outline-offset: 4px;
+}
+.stage:focus-visible {
+  outline: 1px solid var(--ring);
+}
+.stage > section {
+  position: absolute;
+  inset: 0;
+  padding: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity var(--duration-fast) var(--ease-out-quint);
+}
+.stage > section[hidden] {
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+.stage > section .notes {
+  display: none;
+}
+
+.stage h1,
+.stage h2,
+.stage p {
+  margin: 0;
+}
+.stage .meta {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--muted-2);
+}
+.stage .kicker {
+  margin-bottom: 32px;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--muted-1);
+}
+.stage .body {
+  font-size: 34px;
+  line-height: 1.45;
+  max-width: 1200px;
+  color: var(--muted-1);
+}
+.stage .body strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.stage .body p + p {
+  margin-top: 24px;
+}
+.stage .subtitle {
+  font-size: 40px;
+  line-height: 1.3;
+  color: var(--muted-1);
+  max-width: 1400px;
+}
+.stage .headline {
+  font-size: 64px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 1500px;
+}
+.stage .statement {
+  font-size: 88px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 1480px;
+}
+.stage .title {
+  font-size: 128px;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  max-width: 1500px;
+}
+.stage .number {
+  font-size: 240px;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.stage .accent {
+  color: var(--primary-ink);
+  font-style: normal;
+}
+.stage .foot {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.stage .plot {
+  font-size: 22px;
+}
+.stage .chart {
+  padding: 40px 48px 32px;
+}
+.stage .badge {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 24px;
+  gap: 10px;
+}
+.stage .badge::before {
+  width: 10px;
+  height: 10px;
+}
+.stage ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.stage li {
+  margin-bottom: 16px;
+}
+.stage li::marker {
+  color: var(--muted-3);
+}
+.stage :not(pre) > code {
+  padding: 2px 10px;
+  border-radius: var(--radius);
+  background: var(--secondary);
+  font-size: 0.9em;
+}
+
+section[data-layout="title"] {
+  justify-content: center;
+  gap: 32px;
+}
+section[data-layout="title"] .meta {
+  margin-top: 16px;
+}
+section[data-layout="statement"] {
+  gap: 40px;
+}
+section[data-layout="two-column"] .headline {
+  margin-bottom: 64px;
+}
+section[data-layout="two-column"] .columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+}
+section[data-layout="two-column"] .column-title {
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-2);
+  font-size: 28px;
+  color: var(--muted-1);
+}
+section[data-layout="number"] .number {
+  margin-bottom: 32px;
+}
+section[data-layout="number"] .caption {
+  font-size: 40px;
+  line-height: 1.3;
+  color: var(--muted-1);
+  max-width: 1200px;
+}
+section[data-layout="numbers"] .headline {
+  margin-bottom: 96px;
+}
+section[data-layout="numbers"] .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 80px;
+}
+section[data-layout="numbers"] .n {
+  font-size: 132px;
+  line-height: 1;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+section[data-layout="numbers"] .c {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-2);
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--muted-1);
+}
+section[data-layout="figure"] .headline {
+  margin-bottom: 48px;
+}
+section[data-layout="figure"] .frame {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  border: 0.5px solid var(--border-1);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--sh-card);
+}
+section[data-layout="figure"] .frame svg,
+section[data-layout="figure"] .frame img {
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+section[data-layout="figure"] .frame table {
+  width: 100%;
+  font-size: 28px;
+  border-collapse: collapse;
+}
+section[data-layout="figure"] .frame th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted-1);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-1);
+}
+section[data-layout="figure"] .frame td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-1);
+}
+section[data-layout="figure"] .frame tr:last-child td {
+  border-bottom: 0;
+}
+section[data-layout="figure"] .frame .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+section[data-layout="section"] .section-number {
+  font-size: 200px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 24px;
+}
+.fig-node {
+  fill: var(--panel);
+  stroke: var(--border-2);
+  stroke-width: 1.5;
+}
+.fig-node.hot {
+  stroke: var(--primary);
+}
+.fig-text {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 500;
+  fill: var(--text);
+}
+.fig-small {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  fill: var(--muted-1);
+}
+.fig-line {
+  fill: none;
+  stroke: var(--muted-3);
+  stroke-width: 2;
+}
+.fig-line.hot {
+  stroke: var(--primary);
+}
+.fig-head {
+  fill: var(--muted-3);
+}
+.fig-head.hot {
+  fill: var(--primary);
+}
+.fig-bar {
+  fill: var(--fill-strong);
+}
+.fig-bar.hot {
+  fill: var(--primary);
+}
+
+.chrome {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--muted-1);
+}
+.chrome .counter {
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-2);
+}
+.chrome .hint {
+  margin-left: auto;
+  color: var(--muted-3);
+}
+.chrome .hint kbd {
+  margin: 0 2px;
+}
+.chrome .spacer {
+  flex: 1;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 100ms,
+    color 100ms;
+}
+.btn:hover {
+  background: var(--secondary);
+  color: var(--text);
+}
+.btn[aria-pressed="true"] {
+  background: var(--secondary);
+  color: var(--text);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: transparent;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+.icon-btn {
+  width: 28px;
+  padding: 0;
+}
+@media (max-width: 700px) {
+  .chrome .hint {
+    display: none;
+  }
+}
+
+.notes-panel {
+  flex: none;
+  max-height: 40%;
+  overflow: auto;
+  margin: 0 16px 16px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--border-2);
+  border-radius: var(--radius-card);
+  background: var(--popover);
+  box-shadow: var(--sh-overlay);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notes-panel[hidden] {
+  display: none;
+}
+.notes-panel .label {
+  font-size: 12px;
+  color: var(--muted-2);
+  margin-bottom: 4px;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    display: block;
+    overflow: visible;
+    background: #fff;
+  }
+  .viewport {
+    display: block;
+    padding: 0;
+  }
+  .chrome,
+  .notes-panel {
+    display: none !important;
+  }
+  .stage {
+    transform: none !important;
+    width: 1920px;
+    height: 1080px;
+    margin: 0 0 24px;
+    border: 0.5px solid #ddd;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    zoom: 0.38;
+  }
+  .stage > section {
+    position: relative;
+    display: none;
+  }
+  .stage > section.print {
+    display: flex;
+    opacity: 1;
+  }
+}
+/* capy:deck:end */
+  </style>
+</head>
+<body>
+  <!--
+    Slides by label:
+    1 title
+    2 numbers: the price changed
+    3 two-column: the existing choice
+    4 two-column: the store
+    5 statement: one channel
+    6 two-column: what is not proven
+    7 statement: the ask
+  -->
+  <div class="viewport">
+    <main class="stage" tabindex="0" aria-label="Slides">
+      <section data-layout="title" data-label="title">
+        <h1 class="title">Pocket Folio</h1>
+        <p class="subtitle">Sell one tiny story without selling a bundle</p>
+        <p class="meta">Fiber Network product hackathon, December 2026</p>
+        <aside class="notes">Start with the price of one story. Its creator may want to charge about a dollar, and a reader may want only that one piece. Neither should need a bundle just to make the price work. Pocket Folio tests a narrow checkout for returning readers. It is not a replacement for a marketplace, and nothing in this deck is a traction claim.</aside>
+      </section>
+      <section data-layout="numbers" data-label="numbers: the price changed" hidden>
+        <h2 class="headline">Fees changed what one creator charged</h2>
+        <div class="row">
+          <div><p class="n">~$1</p><p class="c">what the games used to cost</p></div>
+          <div><p class="n">~$2.25</p><p class="c">the new price, per the author's own devlog</p></div>
+        </div>
+        <aside class="notes">MiaQc, an independent visual novel author on itch.io, wrote in a 2021 devlog that fees were eating everything and that base prices had to rise. That shows a real pricing decision, not the rate every creator pays, because the figures mix processor and payout deductions. We have not interviewed this author and they are not a Pocket Folio user. The link is in the submission draft.</aside>
+      </section>
+      <section data-layout="two-column" data-label="two-column: the existing choice" hidden>
+        <h2 class="headline">A bundle works when the reader wants the bundle</h2>
+        <div class="columns">
+          <div>
+            <div class="column-title">What creators already do</div>
+            <ul class="body"><li>Bundle several releases into one sale</li><li>Raise the price of each release</li><li>Apply for a cheaper small-ticket rate</li></ul>
+          </div>
+          <div>
+            <div class="column-title">What stays unsolved</div>
+            <ul class="body"><li>One reader, one story, one small price</li><li>A second purchase later, also small</li></ul>
+          </div>
+        </div>
+        <aside class="notes">Bundles and cheaper micropayment rates are serious alternatives, and for a cold audience paying by card they are usually the better answer. They keep the buyer's habits and the marketplace's discovery. The gap we test is narrower: a creator with returning readers who want to buy separately. We do not know how many such readers exist or whether they would fund a wallet.</aside>
+      </section>
+      <section data-layout="two-column" data-label="two-column: the store" hidden>
+        <h2 class="headline">Buy one ending, not the whole shelf</h2>
+        <div class="columns">
+          <div>
+            <div class="column-title">Reader</div>
+            <ul class="body"><li>Read the opening for free</li><li>Pay for one title</li><li>Choose a path to an ending</li><li>Come back and it is still unlocked</li></ul>
+          </div>
+          <div>
+            <div class="column-title">Creator</div>
+            <ul class="body"><li>See which title sold and for how much</li><li>See the access each sale granted</li><li>See failed attempts kept apart</li></ul>
+          </div>
+        </div>
+        <aside class="notes">The Last Relay and Tide Index are two original branching stories written for this store. The paid text stays on the server until the purchase settles. Access is tied to a browser credential, so it survives a refresh and a restart, but it is not an account system and clearing cookies loses it. That limit is stated in the runbook.</aside>
+      </section>
+      <section data-layout="statement" data-label="statement: one channel" hidden>
+        <h2 class="statement">Two separate purchases share <em class="accent">one funded channel</em></h2>
+        <p class="subtitle">CKB anchors the channel once and Fiber carries each invoice</p>
+        <aside class="notes">Each title gets its own Fiber invoice from the seller's node. The store unlocks only when the payer's node reports success and the seller's node reports the invoice paid, and it records that grant once. The demo runs on a disposable local development chain with test CKB. A prepared local payer hides wallet funding, channel setup and key management that a real reader would face.</aside>
+      </section>
+      <section data-layout="two-column" data-label="two-column: what is not proven" hidden>
+        <h2 class="headline">A settled invoice is not a paying audience</h2>
+        <div class="columns">
+          <div>
+            <div class="column-title">What the demo shows</div>
+            <ul class="body"><li>Two real local Fiber payments</li><li>A failed payment that unlocks nothing</li><li>Access restored without a second grant</li></ul>
+          </div>
+          <div>
+            <div class="column-title">What nobody has shown</div>
+            <ul class="body"><li>Readers willing to fund a wallet</li><li>Better take-home per visitor</li><li>Any creator using it</li></ul>
+          </div>
+        </div>
+        <aside class="notes">Our evidence is engineering evidence from a local development network. It is not sales, users or revenue. A fair comparison has to count abandoned checkouts, exchange and cash-out costs, capital locked in the channel, support, and the best incumbent rate the creator can actually get. We have run no interviews and no pilot.</aside>
+      </section>
+      <section data-layout="statement" data-label="statement: the ask" hidden>
+        <h2 class="statement">Let one creator run both checkouts side by side</h2>
+        <p class="subtitle">Keep Fiber only if take-home per visitor goes up</p>
+        <aside class="notes">The next step is a test that can fail. Ask three low-ticket creators for anonymized fee records. If cheaper incumbent pricing removes the loss, stop. Otherwise, with one creator's consent, offer Fiber as an optional path beside their current checkout, split funded readers from cold ones, and compare paid completions, repeats and net proceeds per visitor. No outreach has happened yet.</aside>
+      </section>
+    </main>
+  </div>
+  <div class="chrome">
+    <button type="button" class="btn icon-btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button>
+    <span class="counter" id="counter" aria-live="polite">1 / 7</span>
+    <button type="button" class="btn icon-btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+    <button type="button" class="btn" id="notes" aria-pressed="false">Notes</button>
+    <span class="hint"><kbd>←</kbd><kbd>→</kbd> to move, <kbd>N</kbd> for notes</span>
+  </div>
+  <aside class="notes-panel" id="notes-panel" hidden><div class="label">Speaker notes</div><div class="body"></div></aside>
+  <script>
+(function () {
+  var key = "capy-deck";
+
+  var stage = document.querySelector(".stage");
+  var viewport = document.querySelector(".viewport");
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(":scope > section"));
+  var counter = document.getElementById("counter");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  var notesButton = document.getElementById("notes"), notesPanel = document.getElementById("notes-panel");
+  var notesBody = notesPanel.querySelector(".body");
+  var index = 0;
+
+  function fit() {
+    var w = viewport.clientWidth - 32, h = viewport.clientHeight - 32;
+    var scale = Math.min(w / 1920, h / 1080);
+    stage.style.transform = "scale(" + scale + ")";
+    stage.style.marginLeft = ((w - 1920 * scale) / 2) + "px";
+    stage.style.marginTop = ((h - 1080 * scale) / 2) + "px";
+    stage.style.position = "absolute"; stage.style.left = "16px"; stage.style.top = "16px";
+  }
+  function show(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) { if (n === index) s.removeAttribute("hidden"); else s.setAttribute("hidden", ""); });
+    counter.textContent = (index + 1) + " / " + slides.length;
+    prev.disabled = index === 0; next.disabled = index === slides.length - 1;
+    var notes = slides[index].querySelector(".notes");
+    notesBody.innerHTML = notes && notes.innerHTML.trim() ? notes.innerHTML : "<em>No notes for this slide</em>";
+    if (location.hash !== "#" + (index + 1)) { try { history.replaceState(null, "", "#" + (index + 1)); } catch (e) {} }
+    try { localStorage.setItem(key + ":slide", String(index)); } catch (e) {}
+  }
+  function fromHash() {
+    var n = parseInt(location.hash.slice(1), 10);
+    if (n >= 1 && n <= slides.length) return n - 1;
+    var stored = null; try { stored = parseInt(localStorage.getItem(key + ":slide"), 10); } catch (e) {}
+    return stored >= 0 && stored < slides.length ? stored : 0;
+  }
+  function toggleNotes() {
+    var open = notesPanel.hasAttribute("hidden");
+    if (open) notesPanel.removeAttribute("hidden"); else notesPanel.setAttribute("hidden", "");
+    notesButton.setAttribute("aria-pressed", String(open));
+    fit();
+  }
+
+  prev.addEventListener("click", function () { show(index - 1); });
+  next.addEventListener("click", function () { show(index + 1); });
+  notesButton.addEventListener("click", toggleNotes);
+  stage.addEventListener("click", function (e) {
+    if (e.target.closest("a, button")) return;
+    var rect = stage.getBoundingClientRect();
+    show((e.clientX - rect.left) / rect.width > 0.4 ? index + 1 : index - 1);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^(input|textarea|select)$/i.test(document.activeElement.tagName)) return;
+    switch (e.key) {
+      case "ArrowRight": case "ArrowDown": case " ": case "PageDown": e.preventDefault(); show(index + 1); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": e.preventDefault(); show(index - 1); break;
+      case "Home": e.preventDefault(); show(0); break;
+      case "End": e.preventDefault(); show(slides.length - 1); break;
+      case "n": case "N": toggleNotes(); break;
+      case "Escape": if (!notesPanel.hasAttribute("hidden")) toggleNotes(); break;
+    }
+  });
+  window.addEventListener("hashchange", function () { show(fromHash()); });
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(viewport);
+  window.addEventListener("beforeprint", function () { slides.forEach(function (s) { s.classList.add("print"); }); });
+  window.addEventListener("afterprint", function () { slides.forEach(function (s) { s.classList.remove("print"); }); });
+  fit();
+  show(fromHash());
+  stage.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

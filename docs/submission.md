@@ -1,0 +1,59 @@
+# Pocket Folio: CKBoost submission draft
+
+**Private draft. Nothing has been submitted, registered or published.** The owner should rewrite these answers in their own words before entering; the organizers say unedited AI text scores poorly. Deadline: Friday December 18, 2026 at 23:59 UTC (Saturday December 19 at 00:59 in Lagos). Rules and quests: [announcement](https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371), [CKBoost campaign](https://ckboost.netlify.app/campaign/0x279c0e333974713deec12ddb210bb787ae07ae54b884cbc141d26fe9f03ca450).
+
+## Owner steps before submitting
+
+1. Confirm the CKBoost registration quest is complete for every team member. Registration is required and needs a connected wallet, a Telegram handle and an email. This project did none of that.
+2. Decide where judges get the source: a private repository invite or the source archive. The current repository is public, so nothing was pushed to it.
+3. Upload the demo video to an external host you control and note the link.
+4. Build the static sample with the two links and host `dist/`:
+   `DEMO_VIDEO_URL=https://… SOURCE_URL=https://… npm run build`
+5. Fill in team names, roles and contact details below. Do not list AI tools as team members.
+6. Paste the answers into the quests. Never paste the seller token, node keys or `.env.local`.
+
+Quest 1 (Registration) asks for a Telegram handle and an email for each team member.
+
+## Quest 2: Share your project details
+
+The 15 headings below are the quest's own subtask labels, read from the public campaign page on December 11, 2026 without connecting a wallet. Check them again before pasting; the organizers can change them.
+
+**1. Team update.** OWNER TO FILL: every member, what each contributes, how the skills fit together. Write N/A only if solo and unchanged from registration.
+
+**2. Team name.** OWNER TO FILL, or N/A.
+
+**3. Project overview.** Pocket Folio is a micro-store for short interactive fiction. It is for independent creators who sell very cheap work to returning readers. A reader previews a story for free, pays one Fiber invoice to unlock its endings, plays it, and can come back later to buy a second story over the same payment channel. The creator sees which title sold, what was received and which access each sale granted.
+
+**4. Problem or pain point.** Creators who price work at about a dollar lose a large share of each sale to fixed per-transaction fees. In a 2021 devlog, itch.io author MiaQc wrote that they raised roughly $1 prices to roughly $2.25 because "the PayPal payment fee per transaction and the payout fee eat everything", and reported $1.82 owed on $8.49 gross across six separate purchases ([source](https://miaqc.itch.io/iveri-the-1000-story/devlog/323636/i-had-to-increase-base-price-fees-eat-everything)). Another itch.io seller with $1 to $5 items wrote that on several transactions PayPal took more than 50% ([source](https://itch.io/t/2284462/question-about-paypal-processor-fees-microtransaction-rates)). itch.io's own guide gives $0.30 + 2.9% as the usual processor fee and notes the fixed part applies to every purchase ([source](https://itch.io/docs/creators/payments)). Today creators cope by bundling, raising prices, or applying for micropayment rates. These are public posts, not interviews; neither author is involved in this project, and we have not measured how common the problem is.
+
+**5. Value proposition.** A creator can keep a one-dollar price for a single piece, and a returning reader can buy just that piece, without a fixed card fee on every sale.
+
+**6. Target audience.** Independent creators of small digital works (interactive fiction, zines, tiny games) who release often, price low, and have readers who come back. Not intended for: creators whose audience is mostly first-time card buyers, anyone who needs fiat payouts, refunds or marketplace discovery today, or sellers of higher-priced work where the fixed fee is minor.
+
+**7. Market research and size.** Research so far is desk research: the three public sources above and the incumbent options below. No interviews or surveys. TAM, SAM and SOM are not estimated, because every input would be a guess. The inputs needed are the number of creators selling items under about $2, their returning-buyer counts, their current net per sale, and the share of those buyers who hold or would fund a CKB wallet. We would collect these from consenting creators before stating any number.
+
+**8. Competition and differentiation.** Alternatives: bundles on itch.io, higher prices, pay-what-you-want with a free tier, and PayPal micropayment rates for approved accounts ([source](https://www.paypal.com/us/cshelp/article/what-are-dynamic-micropayments-help549)). These keep card checkout and discovery and are probably better for a cold audience. Fiber's own showcase already lists a checkout project and several micropayment demos ([source](https://www.fiber.world/showcase)), so a pay button is not new. What differs here is the narrow case: separate very cheap purchases by a returning reader, with a seller view that ties each receipt to a title and an access grant and keeps failed attempts apart. Nothing in it is hard to copy; any edge would come from creator relationships, which do not exist yet.
+
+**9. Product-market fit.** No evidence of fit. The working assumption is that a creator's existing repeat readers, once they hold a funded wallet, will buy single cheap titles more readily than bundles. The signal to watch would be second and third purchases by the same reader paid with their own funds, and the creator's take-home per visitor compared with their current checkout. Faucet-funded or incentive-driven activity would not count.
+
+**10. Validation and traction.** None with real users. During the hackathon period the only testing was technical: on a local devnet, two purchases settled on one channel, a payment from a wallet with no channel failed and unlocked nothing, and purchases were restored without a second grant. Results are in `evidence/store-e2e.json`. No creator or reader has tried it.
+
+**11. User experience, onboarding and go-to-market.** In the demo a reader previews, clicks buy, pays from a prepared local wallet and reads. In real use the reader would first need a CKB wallet with a funded Fiber channel, which is the hardest step and is not solved here. Go-to-market is proposed, not started: ask three low-price creators for anonymized fee records; if cheaper card rates or bundles do not close the gap, ask one creator to offer Fiber as an optional checkout to their existing returning readers. No plan to build a marketplace or to subsidize wallets.
+
+**12. Revenue model and sustainability.** Not set. Options are a small percentage per sale or a flat hosting fee for the creator. In the local run both payments settled with a 0 routing fee on a direct channel, which is not the real cost: the channel has an on-chain cost and locks capital, and the creator still pays to convert and cash out. No token incentives are involved. Margins and acquisition cost are unknown.
+
+**13. Fiber use and system design.** The seller runs a Fiber node. For each order the store asks that node for one invoice (`new_invoice`) and stores its payment hash. The reader's wallet pays the invoice over a channel funded once on CKB; later purchases reuse the channel off-chain. The store unlocks a story only when the seller's node reports the invoice `Paid`; when the page's demo wallet sent the payment, it also waits for that node to report `Success`. `Open`, `Received` and in-flight states never unlock. A failed payment makes the store cancel the invoice (`cancel_invoice`), so that order can never be paid later. The unlock is one database transaction with one grant per buyer and story, so repeated checks or clicks cannot grant twice. Fiber fits because each sale is a small, separate, final payment with no fixed per-payment fee once a channel exists.
+
+**14. Technical implementation and roadmap.** Stack: Node 24 with its built-in HTTP server and SQLite, no npm dependencies; a plain HTML, CSS and JavaScript storefront; Fiber v0.11.0-rc1 and CKB v0.202.0 official binaries on a local devnet built from the Fiber repository's dev chain spec; direct JSON-RPC to the nodes (`new_invoice`, `get_invoice`, `cancel_invoice`, `send_payment`, `get_payment`), no SDK. Works now: preview, purchase, play and restore for two stories, repeat purchase on one channel, a real failed payment, a seller ledger that matches the seller node's channel balance, 11 unit tests and a 10-step end-to-end check against live local nodes. Mocked or prepared: the paying wallets are prepared local nodes the page can ask to pay; funding and channel opening happen in a setup script; the hosted page is a static sample whose checkout is simulated and labeled, with a labeled recording of a real run. Next: real wallet connection instead of prepared wallets, pending-payment handling for an offline seller, and account recovery, but only after the creator test below justifies it.
+
+**15. Security, regulation and key risks.** Security: the demo store answers only on loopback and must not be hosted, because its demo mode can spend from the local wallets; buyer access is a browser cookie with no recovery; devnet keys are public test fixtures and must never hold funds. Product risks: readers may not fund a wallet for a one-dollar purchase; the seller must be online with inbound capacity; CKB price moves against a fixed-price catalogue. Regulation: selling digital goods for crypto raises tax, consumer-refund and possibly money-transmission questions that depend on the creator's country; no jurisdiction has been analysed and this needs expert advice before real sales.
+
+## Quest 3: Project submission
+
+**1. Project pitch.** Pocket Folio is a micro-store where a reader buys one short interactive story at a time with a Fiber payment, and buys the next one later on the same channel. It is for independent creators whose one-dollar prices are eaten by fixed card fees. It lets them keep the low price for a single piece instead of bundling or charging more. It is a working local demo with no users yet.
+
+**2. Demo video.** OWNER TO ADD LINK. The video is one uncut screen recording of the real store on a local devnet: preview, a 1 test CKB purchase, play to an ending, a 2 test CKB attempt from a wallet with no channel that fails and stays locked, a second paid purchase on the same channel, restore after reload, and the seller ledger. A side pane reads channel balances live from the Fiber nodes. Mocked or prepared steps to call out: the paying wallets are prepared local nodes, the clicks are scripted, and wallet funding and channel opening happened before the recording.
+
+**3. Hosted demo (or interface) and testing instructions.** OWNER TO ADD LINK to the hosted static sample. It is an interface sample, not a live checkout: steps marked SIMULATED have no Fiber node behind them, and the section marked RECORDED lists results from a real local run. To test the real thing, follow `README.md` ("Run it", "What to try", "Tests"): three commands start a local devnet, `npm start` runs the store on 127.0.0.1:8787, and `npm run test:fiber` re-runs the payment checks against the live local nodes.
+
+**4. What works now and what comes next.** Works now: everything listed under subtask 14, on a local devnet with test CKB. Not done: real wallet onboarding, channel funding by the reader, refunds, accounts, fiat pricing. Next is a test that can fail: get fee records from three low-price creators, and if a gap remains, have one creator offer Fiber beside their current checkout and compare take-home per visitor. Stop if no creator will offer it, readers will not fund a wallet, or take-home is lower.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Pocket Folio — Static sample</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="sample.js"></script>
+  <script src="recorded.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="sample.html"><img src="mark.svg" alt="" width="31" height="31">Pocket Folio</a>
+    <nav aria-label="Store"><button type="button" id="shelf-nav" class="current">Bookshelf</button><button type="button" id="seller-nav">Seller desk</button></nav>
+  </div></header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="statusline"><span class="mono" id="rail">STATIC SAMPLE</span><span id="mode" role="status">No Fiber node is behind this page. Checkout steps here are simulated and labeled.</span></div>
+    <p class="banner">Static sample. Nothing on this page is a live payment. Steps marked SIMULATED are a click-through with no Fiber node. The section marked RECORDED shows results from a real local run.</p>
+    <section class="hero">
+      <div><div class="eyebrow"><i></i> Independent story press</div>
+        <h1>Small stories.<br><em>Yours to unfold.</em></h1>
+        <p>Two branching stories, sold one at a time.<br>The working checkout runs locally with Fiber. This page is its labeled sample.</p>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 130 130"><defs><path id="curve" d="M65 65m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs><circle cx="65" cy="65" r="62"/><circle cx="65" cy="65" r="43"/><text><textPath href="#curve" startOffset="1%">POCKET FOLIO PRESS • STATIC SAMPLE • </textPath></text><path d="M40 52q12-3 25 5 13-8 25-5v27q-11-2-25 6-13-8-25-6zm25 5v28m-20-27 15 5m-15 1 15 5m24-11-14 5m14 1-14 5"/></svg>
+      </div>
+    </section>
+    <section id="shelf" aria-labelledby="shelf-title"><div class="sectionhead"><div><div class="eyebrow">Sample / 000</div><h2 id="shelf-title">Static sample shelf</h2></div><button type="button" class="quiet" id="restore">Restore purchases</button></div>
+      <div id="books" class="grid"></div>
+      <p class="notice" id="notice" aria-live="polite"></p>
+    </section>
+    <section id="seller" hidden></section>
+    <section id="recorded" class="recorded"></section>
+  </main>
+  <footer class="wrap"><span>STATIC SAMPLE · NO PAYMENTS</span><a id="sample-link" href="./" hidden>Local store</a></footer>
+  <dialog id="sheet" aria-labelledby="dialog-title"><div class="sheetbar"><span id="dialog-kicker" class="eyebrow"></span><button type="button" id="close" class="close" aria-label="Close dialog">×</button></div><div id="panel"></div></dialog>
+</body>
+</html>

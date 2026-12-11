@@ -1,0 +1,12 @@
+{
+  "title": "Tide Index",
+  "start": "desk",
+  "nodes": {
+    "desk": {"text":"At low tide the island library opens its returns hatch. A crab brings in a book only as big as a matchbox. Its pages are salt. The overdue slip reads: ONE MISSING BEACH. Due before the tide turns.", "choices":[{"label":"Follow the crab's tracks","to":"track"},{"label":"Read the book against the light","to":"light"}]},
+    "track": {"text":"The tracks stop at a concrete sea wall. A girl in boots is drawing a shoreline on it with chalk. “Gran says she used to walk here.” The crab taps a drainage hole, and a spoonful of sand spills out.", "choices":[{"label":"Lend the book to the girl","to":"loan"},{"label":"File the sand under vanishing places","to":"file"}]},
+    "light": {"text":"Every page holds a footprint, but none are the same size. Here is a toddler wobbling. There is a dancer on one heel. The last print belongs to somebody walking backwards, unwilling to turn away. On the wall behind you, the shadows make a beach.", "choices":[{"label":"Invite the village to walk the shadows","to":"walk"},{"label":"Catalog every footprint","to":"file"}]},
+    "loan": {"text":"The girl signs the slip with a drawing of her boot. She grinds one page to salt, tips it into the hole and listens. A wave answers. Next low tide the library hatch is buried in sand. Your first patron is a crab with a very small library card.", "choices":[]},
+    "file": {"text":"You open a drawer marked Still Here, In Part. The grains tick softly against the wood. All winter people visit to listen. When spring comes, the drawer is empty. Outside the library steps, the first tidepool has learned to hold the sky.", "choices":[]},
+    "walk": {"text":"Everyone comes, even the ferryman who hates books. Bare feet polish the stone floor. By closing time the floor has worn down to sand. You turn the sign from LIBRARY to BEACH. Nobody remembers to close the returns hatch.", "choices":[]}
+  }
+}

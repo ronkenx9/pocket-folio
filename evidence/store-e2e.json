@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-12-11T14:02:05.314Z",
+  "network": "ckb_dev (local devnet, test CKB only)",
+  "realFiberPayments": true,
+  "steps": [
+    {
+      "name": "devnet ready",
+      "chain": "ckb_dev",
+      "versions": {
+        "seller": "0.11.0-rc1 (7a61b74 2026-11-28)",
+        "channel": "0.11.0-rc1 (7a61b74 2026-11-28)",
+        "noChannel": "0.11.0-rc1 (7a61b74 2026-11-28)"
+      },
+      "channelId": "0x383c53aae8a39f2c43ec339fbabaaca7dee92ecbf752e5b0a9012f2e6cd73d9c",
+      "sellerLocalShannons": "1900000000",
+      "payerLocalShannons": "38100000000"
+    },
+    {
+      "name": "pending order stays locked",
+      "orderId": "18c21337-a9c8-4a7b-b604-4a9bbcacda30",
+      "paymentHash": "0xb66d5c71336051cfc4559509c396ccec5bd3872b0fecdd7d7c8c7e30454bfc60",
+      "storyStatus": 403
+    },
+    {
+      "name": "first purchase settled and unlocked",
+      "orderId": "18c21337-a9c8-4a7b-b604-4a9bbcacda30",
+      "storyId": "signal",
+      "paymentHash": "0xb66d5c71336051cfc4559509c396ccec5bd3872b0fecdd7d7c8c7e30454bfc60",
+      "payerStatus": "Success",
+      "sellerInvoiceStatus": "Paid",
+      "feeShannons": "0",
+      "sellerChannelDeltaShannons": "100000000",
+      "storyStatus": 200
+    },
+    {
+      "name": "repeat pay and repeat order grant nothing new",
+      "sameOrderId": true,
+      "sellerChannelDeltaShannons": "0",
+      "signalEntitlements": 1
+    },
+    {
+      "name": "failed payment stays locked",
+      "orderId": "bd4f9a69-8806-4118-b6e0-e7f9c079b4b2",
+      "storyId": "tide",
+      "paymentHash": "0xd029acc4cc519f1aa4af6a50395073637edb247ed0b20941a589079a919ab273",
+      "payerStatus": "Failed",
+      "payerError": "Build payment route error: Failed to build route, Insufficient balance: max outbound liquidity 0 is insufficient, required amount: 200000000",
+      "sellerInvoiceStatus": "Cancelled",
+      "storeReason": "The paying wallet has no channel capacity that reaches the seller.",
+      "sellerChannelDeltaShannons": "0",
+      "storyStatus": 403
+    },
+    {
+      "name": "cancelled invoice cannot be paid later",
+      "orderId": "bd4f9a69-8806-4118-b6e0-e7f9c079b4b2",
+      "payerStatus": "Failed",
+      "payerError": "InvoiceCancelled",
+      "sellerChannelDeltaShannons": "0"
+    },
+    {
+      "name": "second purchase settled on the same channel",
+      "orderId": "be548c32-4267-4312-b694-feda32b5688f",
+      "storyId": "tide",
+      "paymentHash": "0x69595c02711278635491f91b653fe27bcdf59ac2cd37e627965af93e4b175683",
+      "payerStatus": "Success",
+      "sellerInvoiceStatus": "Paid",
+      "feeShannons": "0",
+      "sellerChannelDeltaShannons": "200000000",
+      "sameChannel": true,
+      "storyStatus": 200
+    },
+    {
+      "name": "restore after restart without a new grant or payment",
+      "restoredStories": [
+        "signal",
+        "tide"
+      ],
+      "otherBrowserStoryStatus": 403,
+      "sellerChannelDeltaShannons": "0"
+    },
+    {
+      "name": "invoice paid outside the page unlocks on check",
+      "orderId": "f239ca86-a2dd-4e13-8cfa-479517692001",
+      "storyId": "signal",
+      "paymentHash": "0x00088fe013cae189b9b3e2f4d0003819cc21555e7520772b0fd0e2a589538178",
+      "sellerInvoiceStatus": "Paid",
+      "sellerChannelDeltaShannons": "100000000",
+      "storyStatus": 200
+    },
+    {
+      "name": "seller ledger matches the seller node",
+      "paidOrders": 3,
+      "failedOrders": 1,
+      "entitlements": 3,
+      "ledgerReceivedShannons": "400000000",
+      "sellerChannelDeltaShannons": "400000000",
+      "withoutTokenStatus": 401
+    }
+  ]
+}
