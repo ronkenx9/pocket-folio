@@ -21,7 +21,7 @@ Nothing here touches CKB mainnet, the public testnet, a public Fiber node or a h
 Needs Linux x86_64, Node 24 or newer, Python 3, git, curl, jq and openssl. No npm packages are installed. The first step downloads the official Fiber v0.11.0-rc1 and CKB v0.202.0 release binaries (checksums pinned in `rail/setup.sh`) and the Fiber repository at tag v0.11.0-rc1 for its dev chain spec.
 
 ```bash
-cd Capy   # the folder you cloned into
+cd pocket-folio
 
 # 1. Once: build a local dev chain and three Fiber node configs under ~/.local/state/fiber-microstore-devnet
 rail/setup.sh
